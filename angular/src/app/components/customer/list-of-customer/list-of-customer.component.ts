@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CustomerService } from 'src/services/customer.service';
 import { Router } from '@angular/router';
 import { HubConnection, HubConnectionBuilder } from '@aspnet/signalr'
+import { environment } from 'src/environments/environment'
 
 @Component({
   selector: 'app-list-of-customer',
@@ -17,7 +18,7 @@ export class ListOfCustomerComponent implements OnInit {
 
   ngOnInit() {
     this.getCustomers()
-    this.hubConn = new HubConnectionBuilder().withUrl('http://localhost:5000/hub/main').build()
+    this.hubConn = new HubConnectionBuilder().withUrl(environment.hubUrl).build()
     this.hubConn.start().then(() => console.log('connection started!')).catch(err => console.log(`Error while establishing connection : ${err}`));
 
     this.hubConn.on('ReceiveChanges', () => {

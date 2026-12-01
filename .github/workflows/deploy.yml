@@ -1,0 +1,23 @@
+name: CI/CD Local Deploy
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and start Docker services
+        run: |
+          docker compose up -d --build --remove-orphans
+
+      - name: Verify running containers
+        run: |
+          docker compose ps

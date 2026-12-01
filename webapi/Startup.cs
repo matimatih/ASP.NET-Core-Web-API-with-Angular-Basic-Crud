@@ -32,12 +32,15 @@ namespace webapi
             services.AddControllers();
 
             // Register DB Context
-            services.AddDbContext<AppDbContext>(options => options.UseSqlServer(@"Server=tcp:testserver0002.database.windows.net,1433;Initial Catalog=testdb;Persist Security Info=False;User ID=ssa;Password=JejeM0nster;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"));
+            var connectionString = Configuration.GetConnectionString("DefaultConnection");
+            services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
 
             // register cors Policy
+            var allowedOrigins = (Configuration["Cors:AllowedOrigins"] ?? "http://localhost:4200")
+                .Split(',', StringSplitOptions.RemoveEmptyEntries);
             services.AddCors(options => options.AddPolicy("CorsPolicy", policy =>
             {
-                policy.AllowAnyHeader().AllowAnyMethod().AllowCredentials().WithOrigins("http://localhost:4200");
+                policy.AllowAnyHeader().AllowAnyMethod().AllowCredentials().WithOrigins(allowedOrigins);
             }));
 
             // services
